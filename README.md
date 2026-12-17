@@ -15,8 +15,6 @@
 
 数据全部保存在本机 SQLite，**不联网、无账号、无遥测、不上传**。
 
-> 📌 上传前请把文档与 `package.json` 里的 `ztgege` 换成你的 GitHub 用户名，详见文末[发布到 GitHub](#发布到-github)。
-
 ## 目录
 
 - [功能](#功能)
@@ -82,11 +80,19 @@
 
 ## 截图
 
-<!-- 建议把界面截图放到 docs/screenshots/ 后取消注释，GitHub 上直观很多
-![今天](docs/screenshots/today.png)
-![复盘日历](docs/screenshots/review-calendar.png)
-![提醒闹钟](docs/screenshots/alarm.png)
--->
+以下为 v1.5.1 实际运行画面（演示数据）：
+
+| 今天 | 全部任务 |
+| --- | --- |
+| ![今天](docs/screenshots/today.png) | ![全部任务](docs/screenshots/all-tasks.png) |
+
+| 复盘日历 | 统计 |
+| --- | --- |
+| ![复盘日历](docs/screenshots/review-calendar.png) | ![统计](docs/screenshots/stats.png) |
+
+| 设置 | 提醒闹钟 |
+| --- | --- |
+| ![设置](docs/screenshots/settings.png) | ![提醒闹钟](docs/screenshots/alarm.png) |
 
 界面为极光背景 + 半透明玻璃卡片（`backdrop-filter`），支持浅色 / 深色 / 跟随系统三种主题。
 
@@ -211,19 +217,6 @@ plan-tracker/
 **便携版为什么慢？** 单文件每次启动要解压约 230MB，换绿色免安装 zip 或安装版即可约 1 秒启动。
 
 **数据在哪 / 换电脑怎么迁移？** `%APPDATA%\日序\planner.db`。用设置页「导出备份」得到 `.db` 或 `.json`，在新机器上「导入备份」。
-
-## 发布到 GitHub
-
-仓库已配好 `.gitignore`（排除 `node_modules/`、`dist/`、`release*/`、`发布/`、`*.db` 及全部 exe/zip）、`.gitattributes`、`.editorconfig`、Issue/PR 模板与 CI。首次推送：
-
-```bash
-git remote add origin https://github.com/ztgege/rixu-planner.git
-git push -u origin main
-```
-
-发布版本时：在 [Releases](https://github.com/ztgege/rixu-planner/releases) 新建标签 `v1.5.1`，把 `发布/` 下的三个产物作为附件上传（不要 commit 进仓库）；建议开启 Discussions、私有漏洞报告与「Require status checks」把 CI 设为必过。
-
-**上传前需要替换的占位符**：`ztgege`（出现在 README、CHANGELOG、CONTRIBUTING、SECURITY、`.github/ISSUE_TEMPLATE/config.yml`、`package.json` 的 repository/bugs/homepage）、`LICENSE` 里的版权署名（当前为 `RIXU contributors`）。若想换协议，MIT 之外常见的选择是 Apache-2.0（含专利条款）或 GPL-3.0（要求衍生作品同样开源）。
 
 ## 参与贡献
 
