@@ -3,7 +3,7 @@
   "productName": "日序",
   "version": "1.5.1",
   "description": "日序 RIXU - 本地优先的个人计划、循环任务与复盘应用（SQLite）",
-  "author": "RIXU contributors",
+  "author": "子腾",
   "license": "MIT",
   "private": true,
   "keywords": [

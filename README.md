@@ -224,6 +224,6 @@ plan-tracker/
 
 ## 开源协议
 
-[MIT](LICENSE) © 2026 RIXU contributors
+[MIT](LICENSE) © 2026 子腾
 
 可以自由使用、修改、商用、分发，只需保留版权声明；软件按「原样」提供，不附带任何担保。
