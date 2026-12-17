@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-web:
+    name: 前端构建校验
+    runs-on: ubuntu-latest
+    env:
+      # 只校验 Vite 构建，不需要下载 Electron 二进制
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: 安装依赖
+        run: npm ci
+
+      - name: 构建前端
+        run: npm run build:web
+
+      - name: 检查多入口产物
+        run: |
+          test -f dist/index.html
+          test -f dist/reminder.html
+          test -f dist/loading.html
+          echo "构建产物齐全"

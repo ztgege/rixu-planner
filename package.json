@@ -1,0 +1,116 @@
+{
+  "name": "personal-plan-tracker",
+  "productName": "日序",
+  "version": "1.5.1",
+  "description": "日序 RIXU - 本地优先的个人计划、循环任务与复盘应用（SQLite）",
+  "author": "RIXU contributors",
+  "license": "MIT",
+  "private": true,
+  "keywords": [
+    "electron",
+    "react",
+    "sqlite",
+    "todo",
+    "plan-tracker",
+    "habit",
+    "review",
+    "ios-design",
+    "desktop",
+    "rixu",
+    "日序"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/<用户名>/rixu.git"
+  },
+  "bugs": {
+    "url": "https://github.com/<用户名>/rixu/issues"
+  },
+  "homepage": "https://github.com/<用户名>/rixu#readme",
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "electron/main.js",
+  "scripts": {
+    "dev:web": "vite",
+    "dev": "cross-env NODE_ENV=development vite",
+    "build:web": "vite build",
+    "start": "npm run build:web && electron .",
+    "dist": "node scripts/pack-win.js",
+    "pack": "node scripts/pack-win.js",
+    "icon": "electron tools/make-icon.js",
+    "splash": "electron tools/make-splash.js"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "electron": "37.10.3",
+    "electron-builder": "^25.1.8",
+    "postcss": "^8.4.49",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwindcss": "^3.4.17",
+    "vite": "^5.4.11"
+  },
+  "build": {
+    "appId": "com.personal.plantracker",
+    "productName": "日序",
+    "copyright": "Copyright © 2026 日序",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "build/icon.ico",
+      "build/icon.png",
+      "build/tray.png"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "日序-${version}-${arch}.${ext}",
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "日序-${version}-便携版.${ext}",
+      "splashImage": "build/splash.bmp"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "日序",
+      "artifactName": "日序-${version}-安装版.${ext}"
+    },
+    "extraResources": [
+      {
+        "from": "build",
+        "to": "build",
+        "filter": [
+          "icon.ico",
+          "icon.png",
+          "tray.png"
+        ]
+      }
+    ],
+    "compression": "store"
+  }
+}

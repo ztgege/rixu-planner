@@ -1,0 +1,18 @@
+# 统一行尾，避免 Windows / macOS 混合换行造成的 diff 噪音
+* text=auto eol=lf
+
+# 二进制资源：不做文本转换、不做 diff
+*.png  binary
+*.ico  binary
+*.bmp  binary
+*.jpg  binary
+*.jpeg binary
+*.webp binary
+*.exe  binary
+*.zip  binary
+
+# 生成出来的图标 / 启动图不计入语言统计
+build/*.png linguist-generated=true
+build/*.ico linguist-generated=true
+build/*.bmp linguist-generated=true
+public/*.png linguist-generated=true

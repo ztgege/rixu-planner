@@ -1,0 +1,163 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background: transparent;
+        overflow: hidden;
+      }
+      .stage {
+        width: 100vw;
+        height: 100vh;
+        padding: 4.5%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* 圆角方块：iOS 图标主体 */
+      .icon {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        border-radius: 23.5%;
+        overflow: hidden;
+        isolation: isolate;
+        box-shadow:
+          0 1.6vmin 3.4vmin rgba(20, 24, 90, 0.32),
+          0 0.4vmin 0.8vmin rgba(20, 24, 90, 0.22);
+      }
+
+      /* 主体渐变：紫 → 蓝 → 青（与界面极光同一色谱） */
+      .bg {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          158deg,
+          #a78bff 0%,
+          #7b7bff 18%,
+          #4f8bff 40%,
+          #2fa3e8 64%,
+          #22c2cb 84%,
+          #2ed3a8 100%
+        );
+      }
+
+      /* 左上冷光 + 右下青光 */
+      .glow {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(66% 60% at 10% 2%, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0) 62%),
+          radial-gradient(60% 56% at 92% 98%, rgba(45, 212, 191, 0.55), rgba(45, 212, 191, 0) 66%),
+          radial-gradient(44% 40% at 88% 6%, rgba(168, 236, 255, 0.42), rgba(168, 236, 255, 0) 70%);
+      }
+
+      /* 主体符号：四分之三的时间环 + 对勾 */
+      .mark {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 74%;
+        height: 74%;
+        transform: translate(-50%, -50%);
+      }
+
+      /* 顶部高光（受光面） */
+      .gloss {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.44) 0%,
+          rgba(255, 255, 255, 0.14) 18%,
+          rgba(255, 255, 255, 0.02) 38%,
+          rgba(255, 255, 255, 0) 56%
+        );
+        mix-blend-mode: soft-light;
+      }
+
+      /* 内描边：玻璃切面 */
+      .rim {
+        position: absolute;
+        inset: 0;
+        border-radius: 23.5%;
+        box-shadow:
+          inset 0 0.9vmin 0.9vmin rgba(255, 255, 255, 0.46),
+          inset 0 -0.9vmin 1.4vmin rgba(10, 20, 80, 0.16),
+          inset 0 0 0 0.42vmin rgba(255, 255, 255, 0.28);
+      }
+
+      /* 细噪点：消除渐变断层 */
+      .noise {
+        position: absolute;
+        inset: 0;
+        opacity: 0.14;
+        mix-blend-mode: overlay;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <div class="icon">
+        <div class="bg"></div>
+        <div class="glow"></div>
+        <svg class="mark" viewBox="0 0 100 100" fill="none">
+          <defs>
+            <linearGradient id="arc" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffffff" stop-opacity="0.98" />
+              <stop offset="0.6" stop-color="#ffffff" stop-opacity="0.86" />
+              <stop offset="1" stop-color="#ffffff" stop-opacity="0.6" />
+            </linearGradient>
+            <linearGradient id="ck" x1="0" y1="0" x2="0.2" y2="1">
+              <stop offset="0" stop-color="#ffffff" />
+              <stop offset="1" stop-color="#ecfbff" />
+            </linearGradient>
+            <filter id="cs" x="-30%" y="-30%" width="170%" height="170%">
+              <feDropShadow dx="0" dy="2.6" stdDeviation="2.6" flood-color="#12206e" flood-opacity="0.38" />
+            </filter>
+          </defs>
+          <!-- 3/4 环：一天走完 3/4，留一个缺口 -->
+          <circle
+            cx="50"
+            cy="50"
+            r="36"
+            stroke="url(#arc)"
+            stroke-width="5.4"
+            stroke-linecap="round"
+            stroke-dasharray="163 63"
+            transform="rotate(-42 50 50)"
+            opacity="0.92"
+          />
+          <!-- 对勾 -->
+          <path
+            d="M31 51.5 L44 64.5 L70.5 34.5"
+            stroke="url(#ck)"
+            stroke-width="10"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            filter="url(#cs)"
+          />
+        </svg>
+        <div class="gloss"></div>
+        <div class="rim"></div>
+        <svg class="noise" xmlns="http://www.w3.org/2000/svg">
+          <filter id="grain">
+            <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" />
+            <feColorMatrix type="saturate" values="0" />
+          </filter>
+          <rect width="100%" height="100%" filter="url(#grain)" opacity="0.55" />
+        </svg>
+      </div>
+    </div>
+  </body>
+</html>
