@@ -21,12 +21,12 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/<用户名>/rixu.git"
+    "url": "https://github.com/ztgege/rixu-planner.git"
   },
   "bugs": {
-    "url": "https://github.com/<用户名>/rixu/issues"
+    "url": "https://github.com/ztgege/rixu-planner/issues"
   },
-  "homepage": "https://github.com/<用户名>/rixu#readme",
+  "homepage": "https://github.com/ztgege/rixu-planner#readme",
   "engines": {
     "node": ">=22"
   },

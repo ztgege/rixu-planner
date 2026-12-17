@@ -11,8 +11,8 @@
 | 操作系统 | Windows 10/11 x64（打包目标）；仅跑前端则 macOS / Linux 也可 |
 
 ```bash
-git clone https://github.com/<用户名>/rixu.git
-cd rixu
+git clone https://github.com/ztgege/rixu-planner.git
+cd rixu-planner
 npm install
 npm start          # 构建前端并启动 Electron
 ```

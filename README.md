@@ -5,9 +5,9 @@
 **一天一天，有条不紊**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/release-v1.5.1-7C5CFF)](https://github.com/<用户名>/rixu/releases)
-[![Platform](https://img.shields.io/badge/platform-Windows%20x64-007AFF)](https://github.com/<用户名>/rixu/releases)
-[![CI](https://github.com/<用户名>/rixu/actions/workflows/ci.yml/badge.svg)](https://github.com/<用户名>/rixu/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/badge/release-v1.5.1-7C5CFF)](https://github.com/ztgege/rixu-planner/releases)
+[![Platform](https://img.shields.io/badge/platform-Windows%20x64-007AFF)](https://github.com/ztgege/rixu-planner/releases)
+[![CI](https://github.com/ztgege/rixu-planner/actions/workflows/ci.yml/badge.svg)](https://github.com/ztgege/rixu-planner/actions/workflows/ci.yml)
 
 </div>
 
@@ -15,7 +15,7 @@
 
 数据全部保存在本机 SQLite，**不联网、无账号、无遥测、不上传**。
 
-> 📌 上传前请把文档与 `package.json` 里的 `<用户名>` 换成你的 GitHub 用户名，详见文末[发布到 GitHub](#发布到-github)。
+> 📌 上传前请把文档与 `package.json` 里的 `ztgege` 换成你的 GitHub 用户名，详见文末[发布到 GitHub](#发布到-github)。
 
 ## 目录
 
@@ -92,7 +92,7 @@
 
 ## 下载与安装
 
-前往 [Releases](https://github.com/<用户名>/rixu/releases) 下载最新版，三种产物功能完全一致，**只有启动方式不同**：
+前往 [Releases](https://github.com/ztgege/rixu-planner/releases) 下载最新版，三种产物功能完全一致，**只有启动方式不同**：
 
 | 版本 | 启动 | 说明 |
 | --- | --- | --- |
@@ -127,8 +127,8 @@
 需要 Node.js 22 与 npm 10。
 
 ```bash
-git clone https://github.com/<用户名>/rixu.git
-cd rixu
+git clone https://github.com/ztgege/rixu-planner.git
+cd rixu-planner
 npm install
 npm start          # 构建前端 + 启动 Electron
 ```
@@ -217,13 +217,13 @@ plan-tracker/
 仓库已配好 `.gitignore`（排除 `node_modules/`、`dist/`、`release*/`、`发布/`、`*.db` 及全部 exe/zip）、`.gitattributes`、`.editorconfig`、Issue/PR 模板与 CI。首次推送：
 
 ```bash
-git remote add origin https://github.com/<用户名>/rixu.git
+git remote add origin https://github.com/ztgege/rixu-planner.git
 git push -u origin main
 ```
 
-发布版本时：在 [Releases](https://github.com/<用户名>/rixu/releases) 新建标签 `v1.5.1`，把 `发布/` 下的三个产物作为附件上传（不要 commit 进仓库）；建议开启 Discussions、私有漏洞报告与「Require status checks」把 CI 设为必过。
+发布版本时：在 [Releases](https://github.com/ztgege/rixu-planner/releases) 新建标签 `v1.5.1`，把 `发布/` 下的三个产物作为附件上传（不要 commit 进仓库）；建议开启 Discussions、私有漏洞报告与「Require status checks」把 CI 设为必过。
 
-**上传前需要替换的占位符**：`<用户名>`（出现在 README、CHANGELOG、CONTRIBUTING、SECURITY、`.github/ISSUE_TEMPLATE/config.yml`、`package.json` 的 repository/bugs/homepage）、`LICENSE` 里的版权署名（当前为 `RIXU contributors`）。若想换协议，MIT 之外常见的选择是 Apache-2.0（含专利条款）或 GPL-3.0（要求衍生作品同样开源）。
+**上传前需要替换的占位符**：`ztgege`（出现在 README、CHANGELOG、CONTRIBUTING、SECURITY、`.github/ISSUE_TEMPLATE/config.yml`、`package.json` 的 repository/bugs/homepage）、`LICENSE` 里的版权署名（当前为 `RIXU contributors`）。若想换协议，MIT 之外常见的选择是 Apache-2.0（含专利条款）或 GPL-3.0（要求衍生作品同样开源）。
 
 ## 参与贡献
 

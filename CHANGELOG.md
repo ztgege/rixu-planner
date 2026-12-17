@@ -89,4 +89,4 @@
 
 ---
 
-[1.5.1]: https://github.com/<用户名>/rixu/releases/tag/v1.5.1
+[1.5.1]: https://github.com/ztgege/rixu-planner/releases/tag/v1.5.1
